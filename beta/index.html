@@ -16,6 +16,8 @@ footer{max-width:1180px;margin:auto;width:90%;padding:20px 0 26px;color:#99b2bf;
 #scene{height:calc(100dvh - 76px);overflow:hidden;background:#e8eef0}iframe{display:block;width:100%;height:100%;border:0;background:white;color-scheme:light}#track{height:3px;position:absolute;top:73px;width:100%;background:#142f3e}#bar{height:100%;transform-origin:left;background:var(--a)}
 dialog{background:#0b1c28;border:1px solid #345365;border-radius:23px;margin:auto;padding:clamp(22px,5vw,39px);width:min(92vw,545px);color:#f4fcff}dialog::backdrop{background:#020a11c9;backdrop-filter:blur(7px)}dialog h2{margin:0;font-size:1.7rem;line-height:1.12;letter-spacing:-.025em}dialog p{font-size:1rem;margin:16px 0}textarea{width:100%;background:#08151f;resize:vertical;min-height:132px;color:white;border:1px solid #39576b;border-radius:12px;padding:14px;margin-bottom:16px}#hint{font-size:.92rem;color:var(--p);margin-bottom:0}
 @media(max-width:740px){header{padding:14px 16px;min-height:68px;gap:5px}.brand{gap:6px;letter-spacing:.15em;font-size:.88rem}.brand svg{width:26px}.tools{gap:10px}#screen{display:flex;flex-direction:column-reverse;justify-content:center;align-items:stretch;gap:4px;padding:26px 0 40px;min-height:calc(100dvh - 144px)}#art{width:min(37vw,170px);align-self:center}h1{font-size:clamp(2rem,8vw,3rem);margin:15px 0}p{font-size:1rem;margin-bottom:18px}#buy{padding:9px 10px;font-size:.84rem;line-height:1.12;max-width:148px}#time{font-size:.94rem}#scene{height:calc(100dvh - 68px)}#track{top:65px}.badge{font-size:.8rem}body.play #label{display:none}.line{flex-wrap:wrap}footer{font-size:.825rem}.action{gap:14px}#meta{font-size:.94rem}body.play .brand span{display:none}}
+#ask{display:flex;align-items:center;gap:8px;position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));right:clamp(12px,2.4vw,36px);background:#0b1c28;color:#a6f6e1;border:1px solid #477574;border-radius:26px;padding:13px 19px;font-size:.96rem;box-shadow:0 6px 25px #041e2a36}#chat{position:fixed;top:76px;bottom:0;right:0;width:min(362px,100%);background:var(--d);border-left:1px solid var(--line);display:flex;flex-direction:column;gap:13px;padding:0 18px 18px;overflow:auto;color:white}body.editing #scene{margin-right:362px}#chat>.line:first-child{border-bottom:1px solid var(--line);padding:8px 0;letter-spacing:.13em}#history{flex:1;overflow-y:auto;min-height:110px;scrollbar-width:thin}#chat p{color:#d8e6ed;background:#163040;margin:0 0 12px;border-radius:4px 14px 14px 14px;padding:12px 14px;font-size:.97rem;overflow-wrap:anywhere;white-space:pre-line}#chat p.own{margin-left:auto;background:#a5eadf;color:#102624;width:fit-content;max-width:90%;border-radius:14px 14px 4px 14px}#choices{display:flex;flex-wrap:wrap;gap:6px}#choices button{color:var(--a);border:1px solid #42676a;background:transparent;padding:7px 10px;border-radius:20px;font-size:.88rem;font-weight:500}#compose{display:flex;gap:6px}#apply{font-size:.92rem;padding:10px 12px}#request{min-width:0;width:100%;border-radius:10px;border:1px solid #3c606f;background:#0e2230;color:white;font:inherit;padding:9px 10px}#request::placeholder{color:#a7bcc8}#undoBar button,#hideChat{font-size:.9rem;padding:6px 0}#undoBar button:disabled{opacity:.42;cursor:default}#localOnly{color:#9cb7bf;font-size:.82rem}#shareRow{display:flex;align-items:center;gap:8px;margin:6px 0 16px;font-size:.94rem}#share{width:18px;height:18px;accent-color:var(--a);flex-shrink:0}#draft{min-height:160px}#panel{max-height:90dvh;overflow:auto}
+@media(max-width:850px){body.editing #scene{margin:0;height:calc(100dvh - 76px - min(50dvh,410px))}body.editing #chat{top:auto;height:min(50dvh,410px);width:100%;gap:8px;padding:0 14px max(8px,env(safe-area-inset-bottom));border-top:1px solid #3e6269}#choices{flex-wrap:nowrap;overflow-x:auto;min-height:36px}#choices button{white-space:nowrap}#chat>.line:first-child{padding:1px 0}#history{min-height:68px}#chat p{font-size:.89rem;padding:8px 11px}#localOnly{font-size:.77rem}#ask{font-size:.89rem;padding:11px 15px}#undoBar button{padding:0}body.editing #chat{max-height:calc(100dvh - 68px)}}
 </style>
 </head>
 <body>
@@ -40,22 +42,138 @@ dialog{background:#0b1c28;border:1px solid #345365;border-radius:23px;margin:aut
 </main>
 <div id="scene" hidden></div>
 <footer class="line" id="footer"><span id="foot">Demostración con datos de ejemplo</span><span>JARVIS</span></footer>
+<button id="ask" aria-expanded="false" aria-controls="chat" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="21" height="21"><path d="M5 18V21L10 18H17A4 4 0 0 0 21 14V8A4 4 0 0 0 17 4H7A4 4 0 0 0 3 8V14Q3 17 5 18Z"/><path d="M7 9H17M7 13H14"/></svg><span id="askLabel">Personaliza con JARVIS</span></button>
+<aside id="chat" aria-label="JARVIS" hidden>
+<div class="line"><strong>JARVIS</strong><button class="ghost" id="hideChat">Cerrar</button></div>
+<div role="log" aria-live="polite" id="history"></div>
+<div id="choices"></div>
+<div id="compose"><input id="request" type="text" maxlength="160" autocomplete="off" spellcheck="false"><button id="apply">Aplicar</button></div>
+<div class="line" id="undoBar"><button id="undo" class="ghost">Deshacer</button><button id="resetChat" class="ghost">Restablecer</button></div>
+<small id="localOnly"></small>
+</aside>
 <dialog id="panel" aria-labelledby="modalTitle">
-<h2 id="modalTitle"></h2><p id="guide"></p><textarea id="draft" readonly aria-label="Texto para responder"></textarea><div class="action"><button id="copy"></button><button id="close" class="ghost"></button></div><p id="hint"></p>
+<h2 id="modalTitle"></h2><p id="guide"></p><label id="shareRow" hidden><input type="checkbox" id="share"><span id="shareCaption"></span></label><textarea id="draft" readonly aria-label="Texto para responder"></textarea><div class="action"><button id="copy"></button><button id="close" class="ghost"></button></div><p id="hint"></p>
 </dialog>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
 const endpoint='https://wcvpjorbxlfhaasdgkal.supabase.co/functions/v1/jarvis-beta';
 const langs={
-es:['Acceso privado','Datos de ejemplo','Iniciar beta','10 minutos desde que pulses «Iniciar beta». Recargar la página no reinicia el tiempo.','Quiero la versión completa','La prueba ha terminado','Puedes pedir la versión completa respondiendo al correo de invitación.','Automatización comercial','Sitio web interactivo','Demostración con datos de ejemplo · Sin cargos','No se pudo verificar el acceso','Comprueba tu conexión e inténtalo de nuevo. El tiempo de una sesión iniciada sigue corriendo.','Reintentar','Invitación necesaria','Abre el enlace completo de tu invitación. Si ya no está disponible, responde al correo original.','Copia el texto y responde al correo de invitación. Podrás revisar la propuesta antes de decidir.','Me interesa la versión completa de «%», referencia @. Enviadme el alcance y las condiciones.','Copiar respuesta','Copiado','Cerrar','La beta no genera cargos. Solo se solicita el pago tras aceptar la propuesta por escrito.','Selecciona el texto y cópialo.'],
-fr:['Accès privé','Données fictives','Démarrer la démo','Vous disposez de 10 minutes dès le démarrage. Actualiser la page ne relance pas le compteur.','Demander la version complète','La démo est terminée','Pour demander la version complète, répondez au message d’invitation.','Automatisation commerciale','Site web interactif','Données fictives · Sans frais','Accès non vérifié','Vérifiez votre connexion et réessayez. Une session commencée continue de s’écouler.','Réessayer','Invitation requise','Ouvrez le lien complet reçu par e-mail ou répondez à l’invitation.','Copiez ce texte dans votre réponse à l’invitation. Vous pourrez examiner la proposition avant de décider.','La version complète de « % » m’intéresse, référence @. Pourriez-vous m’envoyer le périmètre et les conditions ?','Copier la réponse','Copié','Fermer','La démo est gratuite. Le paiement ne sera demandé qu’après acceptation écrite de la proposition.','Sélectionnez le texte et copiez-le.'],
-en:['Private access','Sample data','Start preview','You have 10 minutes from the moment you press Start preview. Reloading won’t reset the timer.','Get the full version','Your preview has ended','Reply to your invitation to request the full version.','Sales automation','Interactive website','Sample data · No charges','Access could not be verified','Check your connection and try again. A session already in progress keeps running.','Try again','Invitation required','Open the full invitation link. If it is no longer available, reply to your invitation email.','Copy the text and reply to your invitation email. You can review the proposal before deciding.','I’m interested in the full version of “%”, reference @. Please send the scope and terms.','Copy reply','Copied','Close','This preview is free. Payment is requested only after you accept the proposal in writing.','Select the text and copy it.']};
+es:['Acceso privado','Datos de ejemplo','Iniciar beta','Tienes 10 minutos desde que pulses «Iniciar beta». Pide cambios en el chat de JARVIS. Recargar no reinicia el reloj y borra los cambios.','Quiero la versión completa','La prueba ha terminado','Puedes pedir la versión completa respondiendo al correo de invitación.','Automatización comercial','Sitio web interactivo','Demostración con datos de ejemplo · Sin cargos','No se pudo verificar el acceso','Comprueba tu conexión e inténtalo de nuevo. El tiempo de una sesión iniciada sigue corriendo.','Reintentar','Invitación necesaria','Abre el enlace completo de tu invitación. Si ya no está disponible, responde al correo original.','Copia el texto y responde al correo de invitación. Podrás revisar la propuesta antes de decidir.','Me interesa la versión completa de «%», referencia @. Enviadme el alcance y las condiciones.','Copiar respuesta','Copiado','Cerrar','La beta no genera cargos. Solo se solicita el pago tras aceptar la propuesta por escrito.','Selecciona el texto y cópialo.'],
+fr:['Accès privé','Données fictives','Démarrer la démo','Vous disposez de 10 minutes dès le démarrage. Personnalisez la démo avec JARVIS. Actualiser efface les changements sans relancer le compteur.','Demander la version complète','La démo est terminée','Pour demander la version complète, répondez au message d’invitation.','Automatisation commerciale','Site web interactif','Données fictives · Sans frais','Accès non vérifié','Vérifiez votre connexion et réessayez. Une session commencée continue de s’écouler.','Réessayer','Invitation requise','Ouvrez le lien complet reçu par e-mail ou répondez à l’invitation.','Copiez ce texte dans votre réponse à l’invitation. Vous pourrez examiner la proposition avant de décider.','La version complète de « % » m’intéresse, référence @. Pourriez-vous m’envoyer le périmètre et les conditions ?','Copier la réponse','Copié','Fermer','La démo est gratuite. Le paiement ne sera demandé qu’après acceptation écrite de la proposition.','Sélectionnez le texte et copiez-le.'],
+en:['Private access','Sample data','Start preview','You have 10 minutes from Start preview. Ask JARVIS for changes. Reloading clears your changes but won’t reset the timer.','Get the full version','Your preview has ended','Reply to your invitation to request the full version.','Sales automation','Interactive website','Sample data · No charges','Access could not be verified','Check your connection and try again. A session already in progress keeps running.','Try again','Invitation required','Open the full invitation link. If it is no longer available, reply to your invitation email.','Copy the text and reply to your invitation email. You can review the proposal before deciding.','I’m interested in the full version of “%”, reference @. Please send the scope and terms.','Copy reply','Copied','Close','This preview is free. Payment is requested only after you accept the proposal in writing.','Select the text and copy it.']};
 const token=location.hash.slice(1);
 let L=langs.es, data, live=false, due=0, wall=0, pending=0, phase='check';
 function text(id,v){$(id).textContent=v}
+const translations={
+ es:['Personaliza con JARVIS','Soy JARVIS. ¿Qué cambiarías para hacerlo tuyo? Puedo cambiar la marca, el titular, los colores y el diseño al momento. Si necesitas otra función, puedo apuntarla para la propuesta.','Modo oscuro','Modo claro','Usa azul','Más compacto','Más espacio','Marca: Llum','Titular: Hecho a medida','¿Qué quieres cambiar?','Aplicar','Deshacer','Restablecer','Cerrar','Solo en esta pestaña. No escribas datos privados.','Cambios aplicados','He deshecho el último cambio.','He restaurado la versión de inicio.','Ese cambio requiere desarrollo. ¿Lo anotamos para la propuesta?','Añadir a mi lista','Anotado en esta pestaña. Puedes incluirlo en tu respuesta al pedir la versión completa.','Incluir mis preferencias en la respuesta','Mis preferencias','Para valorar','Marca','Titular','Color','Por seguridad, no incluyas datos personales, enlaces ni información bancaria.','Prueba con «Marca: Llum», «Ponlo en verde» o «Modo oscuro».','Pide el alcance y las condiciones en «Quiero la versión completa». La demo no admite pagos.','Ya está así. Puedes probar otro cambio.','Nuevo nombre de marca','Nuevo titular','Escribe el nombre de la marca.','Escribe el titular que quieras ver.','Ese cambio ya está en tu lista.','Descartar','Ver resultado'],
+ fr:['Personnaliser avec JARVIS','Je suis JARVIS. Que souhaitez-vous changer ? Je peux adapter le nom, le titre, les couleurs et la mise en page. Je peux aussi noter vos autres demandes pour la proposition.','Mode sombre','Mode clair','En bleu','Plus compact','Plus aéré','Marque : Llum','Titre : Sur mesure','Votre demande','Appliquer','Annuler','Réinitialiser','Fermer','Uniquement dans cet onglet. Pas de données privées.','Modifications appliquées','Dernière modification annulée.','Version initiale restaurée.','Cette modification demande du développement. Souhaitez-vous la noter pour la proposition ?','Ajouter à ma liste','Noté ici. Vous pourrez joindre votre liste à votre réponse.','Joindre mes préférences à ma réponse','Mes préférences','À étudier','Marque','Titre','Couleur','Évitez les données personnelles, les liens et les informations bancaires.','Essayez « Marque : Llum », « En vert » ou « Mode sombre ».','Demandez les conditions via « Demander la version complète ». Aucun paiement dans la démo.','Déjà appliqué. Essayez autre chose.','Nouvelle marque','Nouveau titre','Saisissez le nom de la marque.','Saisissez votre titre.','Cette demande figure déjà dans votre liste.','Ignorer','Voir le résultat'],
+ en:['Customize with JARVIS','I’m JARVIS. What would make this yours? I can change the brand, headline, colors and layout instantly. I can also note other features for your proposal.','Dark mode','Light mode','Use blue','More compact','More space','Brand: Llum','Headline: Made for you','What would you change?','Apply','Undo','Reset','Close','This tab only. Please avoid private data.','Applied changes','Last change undone.','Restored the original preview.','That change needs development. Would you like to add it to your proposal notes?','Add to my list','Noted here. You can include this when you request the full version.','Include my preferences in the reply','My preferences','For review','Brand','Headline','Color','Please avoid personal details, links and banking information.','Try “Brand: Llum”, “Make it green” or “Dark mode”.','Use “Get the full version” to request terms. This preview does not accept payments.','Already applied. Try a different change.','New brand name','New headline','Type your brand name.','Type the new headline.','This request is already on your list.','Dismiss','View result']};
+function fresh(){return {name:'',headline:'',accent:'',dark:false,compact:false,notes:[]}}
+const palette={
+ 'azul|blue|bleu':'#2865dc','turquesa|teal|turquoise':'#008679','verde|green|vert':'#158360','coral':'#e56353','rosa|pink|rose':'#d13b81','rojo|red|rouge':'#ca3341','naranja|orange':'#dd6722','terracota|terracotta':'#b65330','dorado|gold|dore':'#be8d30','amarillo|yellow|jaune':'#eab424','morado|purpura|violeta|purple|violet|mauve':'#8c55cd','gris|grey|gray|grisaceo':'#697784'};
+function parseRequest(message,field){
+ const src=message.trim().replace(/\s+/g,' ');
+ const norm=src.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ if(!src || /[\u0000-\u001f<>@]|https?:|www\.|(?:\d[\s-]*){7,}|\b(?:iban|bic|swift|password|contrase[nñ]a|api key|cvv|pin bancaire)\b/i.test(src))return {type:'private'};
+ if(field)return {type:'edit',patch:{[field]:src.slice(0,field==='name'?55:95)}};
+ if(/^(?:deshacer|atras|volver al anterior|annuler|undo|go back)\b/.test(norm))return {type:'undo'};
+ if(/^(?:restablecer|restaurar|reiniciar estilo|dejar como estaba|reset|restore|reinitialiser|revenir a l.original)\b/.test(norm))return {type:'reset'};
+ if(/\b(?:precio|pagar|pago|cuanto cuesta|comprar|price|pay|buy|cost|pricing|prix|payer|acheter|tarif|revolut|transferencia)\b/.test(norm))return {type:'payment'};
+ if(/^(?:hola|hi|hello|bonjour|ayuda|help|aide|que puedes hacer|que puedo cambiar|what can you do|que puis-je changer)\b/.test(norm))return {type:'help'};
+ const target=/\b(?:nombre(?: de (?:la |mi )?(?:empresa|marca))?|marca|brand(?: name)?|company name|nom(?: de marque)?|marque|titular|titulo|headline|title|titre|encabezado)\b/i.exec(norm);
+ if(target){
+  const k=/titular|titulo|headline|title|titre|encabezado/.test(target[0])?'headline':'name';
+  let suffix=src.slice(target.index+target[0].length).trim().replace(/^(?:(?:a|por|es|sea|como|con|to|is|as|en|par|est|à|pour)\s+|[:=]\s*)/i,'').replace(/^[«“"'”]|[»”"']$/g,'').trim();
+  if(/^(?:de (?:la |mi )?(?:web|marca|empresa)|del (?:sitio|crm))\s*$/i.test(suffix))suffix='';
+  if(!suffix||suffix==='?')return {type:'prompt',field:k};
+  if(/^(?:de |del |con |en |and |y )/i.test(suffix))return {type:'note'};
+  return {type:'edit',patch:{[k]:suffix.slice(0,k==='name'?55:95)}};
+ }
+ const patch={};
+ if(/\b(?:reservas?|pagos?|checkout|calendario|calendar|booking|integration|integrar|api|carrito|whatsapp|logotipo|logo|seccion|section|mapa|chatbot|video|formulario|newsletter)\b/.test(norm))return {type:'note'};
+ if(/\b(?:oscuro|oscura|negro|negra|dark|sombre|noir|noire)\b/.test(norm))patch.dark=true;
+ if(/\b(?:claro|clara|blanco|blanca|light|clair|claire|blanc)\b/.test(norm))patch.dark=false;
+ if(/\b(?:compacto|compacta|compact|compacte|denso|minimalista|condensed)\b/.test(norm))patch.compact=true;
+ if(/\b(?:mas espacio|espacioso|amplio|amplia|aire|more space|roomy|spacious|aere|aeree)\b/.test(norm))patch.compact=false;
+ const hex=norm.match(/#[a-f0-9]{6}\b/);
+ if(hex)patch.accent=hex[0];else for(const [keys,code] of Object.entries(palette))if(new RegExp('\\b(?:'+keys+')\\b').test(norm)){patch.accent=code;break}
+ return Object.keys(patch).length?{type:'edit',patch}:{type:'note'};
+}
+let preferences=fresh(), steps=[], chatLang=translations.es, waiting='', note='', opened=false;
+function summary(p,partial=false){
+ const C=chatLang;
+ return [p.name && C[24]+' · '+p.name,p.headline && C[25]+' · '+p.headline,p.accent && C[26]+' · '+p.accent,p.dark?C[2]:(partial&&p.dark===false?C[3]:''),p.compact?C[5]:(partial&&p.compact===false?C[6]:''),...(p.notes||[]).map(n=>C[23]+' · '+n)].filter(Boolean).join('\n');
+}
+function tell(msg,own=false){
+ const row=document.createElement('p');row.textContent=msg;if(own)row.className='own';const log=$('history');log.append(row);while(log.children.length>24)log.firstElementChild.remove();log.scrollTop=log.scrollHeight
+}
+function syncStyle(){
+ const frame=$('scene').querySelector('iframe');
+ if(!live||!frame||!frame.contentWindow)return;
+ const {name,headline,accent,dark,compact}=preferences;
+ frame.contentWindow.postMessage({type:'jarvis.style.v1',config:{name,headline,accent,dark,compact}},'*')
+}
+function remember(){steps.push(preferences);if(steps.length>18)steps.shift()}
+function toolsChat(){
+ const C=chatLang;const tray=$('choices');tray.replaceChildren();
+ const chip=(label,fn)=>{const b=document.createElement('button');b.textContent=label;b.onclick=fn;tray.append(b)};
+ if(note) {
+   chip(C[19],()=>{if(preferences.notes.includes(note))tell(C[35]);else{remember();preferences={...preferences,notes:[...preferences.notes,note].slice(-6)};tell(C[20])}note='';toolsChat()});
+ }
+ if(note||waiting)chip(C[36],()=>{note='';waiting='';toolsChat()});
+ else{
+  [preferences.dark?3:2,4,preferences.compact?6:5].forEach(i=>chip(C[i],()=>ask(C[i])));
+  chip(C[31],()=>promptField('name'));chip(C[32],()=>promptField('headline'));
+ }
+ $('request').placeholder=waiting?C[waiting==='name'?31:32]:C[9];
+ $('undo').disabled=!steps.length;
+}
+function promptField(k){waiting=k;note='';tell(chatLang[k==='name'?33:34]);toolsChat();$('request').focus()}
+function ask(msg){
+ if(!live||!msg.trim())return;
+ const C=chatLang,cmd=parseRequest(msg,waiting);
+ $('request').value='';note='';
+ if(cmd.type==='private'){tell(C[27]);toolsChat();return}
+ tell(msg,true);waiting='';
+ if(cmd.type==='prompt')return promptField(cmd.field);
+ if(cmd.type==='undo'){if(steps.length){preferences=steps.pop();tell(C[16])}else tell(C[30])}
+ else if(cmd.type==='reset'){remember();preferences=fresh();tell(C[17])}
+ else if(cmd.type==='payment')tell(C[29]);
+ else if(cmd.type==='help')tell(C[28]);
+ else if(cmd.type==='note'){note=msg.trim();tell(C[18])}
+ else{
+  const next={...preferences,...cmd.patch};
+  if(JSON.stringify(next)===JSON.stringify(preferences))tell(C[30]);
+  else{remember();preferences=next;tell(C[15]+'\n'+summary(cmd.patch,true))}
+ }
+ syncStyle();toolsChat();
+}
+function chatOpen(on){
+ opened=live&&on;document.body.classList.toggle('editing',opened);$('ask').hidden=!live||opened;$('chat').hidden=!opened;$('ask').setAttribute('aria-expanded',String(opened));
+ if(opened){$('history').scrollTop=$('history').scrollHeight;if(innerWidth>850)$('request').focus()}
+ else if(live)$('ask').focus();
+}
+function setupChat(){
+ chatLang=translations[data.lang];const C=chatLang;
+ for(const [id,n] of [['askLabel',0],['apply',10],['undo',11],['resetChat',12],['hideChat',13],['localOnly',14],['shareCaption',21]])text(id,C[n]);
+ $('request').setAttribute('aria-label',C[9]); $('draft').setAttribute('aria-label',L[17]);
+ $('ask').hidden=false;if(!$('history').childElementCount)tell(C[1]);toolsChat()
+}
+function prepareDraft(){
+ const extra=summary(preferences);
+ $('shareRow').hidden=!extra;
+ $('draft').value=L[16].replace('%',()=>data.title).replace('@',()=>data.reference)+($('share').checked&&extra?'\n\n'+chatLang[22]+'\n'+extra:'');
+ text('copy',L[17]);
+}
+$('ask').onclick=()=>chatOpen(true);$('hideChat').onclick=()=>chatOpen(false);
+$('apply').onclick=()=>ask($('request').value);
+$('request').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();ask($('request').value)}};
+$('chat').onkeydown=e=>{if(e.key==='Escape')chatOpen(false)};
+$('undo').onclick=()=>{waiting='';ask(chatLang[11])};$('resetChat').onclick=()=>{waiting='';ask(chatLang[12])};
+$('share').onchange=prepareDraft;
 function remove(){
- live=false;$('scene').replaceChildren();$('scene').hidden=true;document.body.classList.remove('play');
+ live=false;chatOpen(false);$('request').value='';waiting=note='';$('history').replaceChildren();$('scene').replaceChildren();$('scene').hidden=true;document.body.classList.remove('play');
  for(const id of ['time','track','buy']) $(id).hidden=true;
  $('screen').hidden=$('footer').hidden=false;text('label',L[0]);text('foot',L[9]);
 }
@@ -75,7 +193,7 @@ function screen(kind){
 function interest(){
  if(!data || !(live||phase==='expired'))return;
  text('modalTitle',L[4]);text('guide',L[15]);text('hint',L[20]);text('close',L[19]);text('copy',L[17]);
- $('draft').value=L[16].replace('%',()=>data.title).replace('@',()=>data.reference);
+ $('share').checked=false;prepareDraft();
  $('panel').showModal();
 }
 $('close').onclick=()=>$('panel').close();
@@ -110,11 +228,11 @@ async function call(action){
   due=Math.min(live?due:Infinity,t+r.remainingMs);wall=Math.min(live?wall:Infinity,w+r.remainingMs);
   if(!live){
    if(!r.html || typeof r.html!=='string')throw Error();
-   const iframe=document.createElement('iframe');iframe.setAttribute('sandbox','allow-scripts');iframe.referrerPolicy='no-referrer';iframe.title=r.title;iframe.srcdoc=r.html;delete r.html;
+   const iframe=document.createElement('iframe');iframe.setAttribute('sandbox','allow-scripts');iframe.referrerPolicy='no-referrer';iframe.title=r.title;iframe.addEventListener('load',syncStyle);iframe.srcdoc=r.html;delete r.html;
    $('scene').replaceChildren(iframe);
    document.body.classList.add('play');$('screen').hidden=$('footer').hidden=true;
    for(const id of ['scene','time','track','buy'])$(id).hidden=false;
-   text('label',L[1]);text('buy',L[4]);live=true;phase='active';
+   text('label',L[1]);text('buy',L[4]);live=true;phase='active';setupChat();
   }
   tick();
  }catch{if(seq===pending)screen('error')}finally{clearTimeout(timeout)}
