@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; frame-src 'self' about:; connect-src https://wcvpjorbxlfhaasdgkal.supabase.co; img-src data:; form-action 'none'; base-uri 'none'">
+<title>JARVIS · Beta privada</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--a:#9af7df;--line:#243d4a;--d:#07121c;--p:#a9bfcd;font:16px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body{margin:0;color:#f2fbff;background:radial-gradient(ellipse at 70% 38%,#123443 0%,#091925 43%,#060f18 80%);min-height:100vh;min-height:100dvh}button,textarea{font:inherit}button{background:var(--a);color:#08241f;font-weight:650;cursor:pointer;border:0;border-radius:12px;padding:14px 26px;transition:filter .15s,transform .15s}button:hover{filter:brightness(1.09);transform:translateY(-1px)}button:focus-visible,textarea:focus-visible{outline:3px solid #ffc07d;outline-offset:4px}button:disabled{opacity:.6;cursor:progress}button.secondary{color:white;background:#193040}button.ghost{color:var(--p);background:transparent;padding:10px 0}
+[hidden]{display:none!important}.line,header,.brand,.access,.tools{display:flex;align-items:center;gap:14px}.line,header{justify-content:space-between}header{padding:18px clamp(18px,4vw,70px);border-bottom:1px solid var(--line);background:#07121ce6;min-height:76px}.brand{gap:11px;letter-spacing:.24em;font-weight:740;font-size:1.04rem}.brand svg{color:var(--a);width:35px;height:35px}.badge,#ref,footer,#time{font:500 .84rem/1.5 ui-monospace,Menlo,monospace;letter-spacing:.05em}.badge{color:var(--p)}#time{font-size:1.1rem;color:var(--a);font-variant-numeric:tabular-nums}#buy{padding:10px 17px;font-size:.95rem}
+#screen{max-width:1180px;width:90%;margin:auto;min-height:calc(100dvh - 163px);display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:4vw;padding:46px 0}article{max-width:640px}h1{font-size:clamp(2.6rem,5.3vw,4.7rem);line-height:1.04;font-weight:600;letter-spacing:-.055em;text-wrap:balance;margin:22px 0}p{color:var(--p);margin:14px 0 25px;max-width:52ch;font-size:1.1rem}.eyebrow{font-size:.875rem;letter-spacing:.15em;font-weight:620;color:var(--a);text-transform:uppercase}#meta{display:flex;align-items:flex-start;gap:10px;margin-bottom:26px;max-width:48ch;color:#e5f6f7}#meta svg{flex:none;color:var(--a);margin-top:2px}.action{display:flex;gap:22px;flex-wrap:wrap;align-items:center}#ref{color:var(--p)}
+#art{width:100%;max-width:480px;justify-self:center;overflow:visible}.orbit{transform-origin:250px 250px;animation:rotate 36s infinite linear}.orbit.reverse{animation-duration:52s;animation-direction:reverse}@keyframes rotate{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.orbit{animation:none}}
+footer{max-width:1180px;margin:auto;width:90%;padding:20px 0 26px;color:#99b2bf;border-top:1px solid var(--line);letter-spacing:0;font:400 .9rem/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+#scene{height:calc(100dvh - 76px);overflow:hidden;background:#e8eef0}iframe{display:block;width:100%;height:100%;border:0;background:white;color-scheme:light}#track{height:3px;position:absolute;top:73px;width:100%;background:#142f3e}#bar{height:100%;transform-origin:left;background:var(--a)}
+dialog{background:#0b1c28;border:1px solid #345365;border-radius:23px;margin:auto;padding:clamp(22px,5vw,39px);width:min(92vw,545px);color:#f4fcff}dialog::backdrop{background:#020a11c9;backdrop-filter:blur(7px)}dialog h2{margin:0;font-size:1.7rem;line-height:1.12;letter-spacing:-.025em}dialog p{font-size:1rem;margin:16px 0}textarea{width:100%;background:#08151f;resize:vertical;min-height:132px;color:white;border:1px solid #39576b;border-radius:12px;padding:14px;margin-bottom:16px}#hint{font-size:.92rem;color:var(--p);margin-bottom:0}
+@media(max-width:740px){header{padding:14px 16px;min-height:68px;gap:5px}.brand{gap:6px;letter-spacing:.15em;font-size:.88rem}.brand svg{width:26px}.tools{gap:10px}#screen{display:flex;flex-direction:column-reverse;justify-content:center;align-items:stretch;gap:4px;padding:26px 0 40px;min-height:calc(100dvh - 144px)}#art{width:min(37vw,170px);align-self:center}h1{font-size:clamp(2rem,8vw,3rem);margin:15px 0}p{font-size:1rem;margin-bottom:18px}#buy{padding:9px 10px;font-size:.84rem;line-height:1.12;max-width:148px}#time{font-size:.94rem}#scene{height:calc(100dvh - 68px)}#track{top:65px}.badge{font-size:.8rem}body.play #label{display:none}.line{flex-wrap:wrap}footer{font-size:.825rem}.action{gap:14px}#meta{font-size:.94rem}body.play .brand span{display:none}}
+</style>
+</head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor"><circle cx="20" cy="20" r="18"/><path stroke-width="3" d="M12 23a7 7 0 0 0 14 0V11h-8"/></svg><span>JARVIS</span></div>
+<div class="tools"><span class="badge" id="label">Acceso privado</span><span id="time" hidden></span><button id="buy" hidden></button></div></header>
+<div id="track" hidden><div id="bar"></div></div>
+<main id="screen">
+<article aria-live="polite">
+<div class="eyebrow" id="category">JARVIS</div><h1 id="title">Comprobando invitación…</h1><p id="brief"></p>
+<div id="meta" hidden><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><span id="duration"></span></div>
+<div class="action"><button id="primary" hidden></button><span id="ref"></span></div>
+<noscript>Activa JavaScript para abrir la beta.</noscript>
+</article>
+<svg id="art" viewBox="0 0 500 500" aria-hidden="true">
+<defs><radialGradient id="halo"><stop stop-color="#a4ffea" stop-opacity=".36"/><stop offset="1" stop-color="#65f3ee" stop-opacity="0"/></radialGradient>
+<linearGradient id="ice" x1="0%" y1="0%" x2="95%" y2="100%"><stop stop-color="#f6fff9"/><stop offset="0.5" stop-color="#79ebd1"/><stop offset="1" stop-color="#24759c"/></linearGradient></defs>
+<circle cx="250" cy="250" r="246" fill="url(#halo)"/>
+<g fill="none" stroke="#90d5db"><circle cx="250" cy="250" r="232" stroke-opacity=".23"/><circle cx="250" cy="250" r="219" stroke-opacity=".65" stroke-width="5" stroke-dasharray="1 9"/><circle cx="250" cy="250" r="92" stroke-opacity=".5"/>
+<g class="orbit"><ellipse cx="250" cy="250" rx="211" ry="99" transform="rotate(-35 250 250)"/><circle cx="423" cy="129" r="5" fill="#baffed"/></g>
+<g class="orbit reverse"><ellipse cx="250" cy="250" rx="193" ry="125" transform="rotate(58 250 250)" stroke-opacity=".7"/><circle cx="352" cy="414" r="4" fill="#baffed"/></g>
+<circle cx="250" cy="250" r="79" fill="#0c2531" stroke="url(#ice)" stroke-width="2"/><path d="M215 263a33 33 0 0 0 66 0v-56h-40" stroke="url(#ice)" stroke-width="13"/></g></svg>
+</main>
+<div id="scene" hidden></div>
+<footer class="line" id="footer"><span id="foot">Demostración con datos de ejemplo</span><span>JARVIS</span></footer>
+<dialog id="panel" aria-labelledby="modalTitle">
+<h2 id="modalTitle"></h2><p id="guide"></p><textarea id="draft" readonly aria-label="Texto para responder"></textarea><div class="action"><button id="copy"></button><button id="close" class="ghost"></button></div><p id="hint"></p>
+</dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const endpoint='https://wcvpjorbxlfhaasdgkal.supabase.co/functions/v1/jarvis-beta';
+const langs={
+es:['Acceso privado','Datos de ejemplo','Iniciar beta','10 minutos desde que pulses «Iniciar beta». Recargar la página no reinicia el tiempo.','Quiero la versión completa','La prueba ha terminado','Puedes pedir la versión completa respondiendo al correo de invitación.','Automatización comercial','Sitio web interactivo','Demostración con datos de ejemplo · Sin cargos','No se pudo verificar el acceso','Comprueba tu conexión e inténtalo de nuevo. El tiempo de una sesión iniciada sigue corriendo.','Reintentar','Invitación necesaria','Abre el enlace completo de tu invitación. Si ya no está disponible, responde al correo original.','Copia el texto y responde al correo de invitación. Podrás revisar la propuesta antes de decidir.','Me interesa la versión completa de «%», referencia @. Enviadme el alcance y las condiciones.','Copiar respuesta','Copiado','Cerrar','La beta no genera cargos. Solo se solicita el pago tras aceptar la propuesta por escrito.','Selecciona el texto y cópialo.'],
+fr:['Accès privé','Données fictives','Démarrer la démo','Vous disposez de 10 minutes dès le démarrage. Actualiser la page ne relance pas le compteur.','Demander la version complète','La démo est terminée','Pour demander la version complète, répondez au message d’invitation.','Automatisation commerciale','Site web interactif','Données fictives · Sans frais','Accès non vérifié','Vérifiez votre connexion et réessayez. Une session commencée continue de s’écouler.','Réessayer','Invitation requise','Ouvrez le lien complet reçu par e-mail ou répondez à l’invitation.','Copiez ce texte dans votre réponse à l’invitation. Vous pourrez examiner la proposition avant de décider.','La version complète de « % » m’intéresse, référence @. Pourriez-vous m’envoyer le périmètre et les conditions ?','Copier la réponse','Copié','Fermer','La démo est gratuite. Le paiement ne sera demandé qu’après acceptation écrite de la proposition.','Sélectionnez le texte et copiez-le.'],
+en:['Private access','Sample data','Start preview','You have 10 minutes from the moment you press Start preview. Reloading won’t reset the timer.','Get the full version','Your preview has ended','Reply to your invitation to request the full version.','Sales automation','Interactive website','Sample data · No charges','Access could not be verified','Check your connection and try again. A session already in progress keeps running.','Try again','Invitation required','Open the full invitation link. If it is no longer available, reply to your invitation email.','Copy the text and reply to your invitation email. You can review the proposal before deciding.','I’m interested in the full version of “%”, reference @. Please send the scope and terms.','Copy reply','Copied','Close','This preview is free. Payment is requested only after you accept the proposal in writing.','Select the text and copy it.']};
+const token=location.hash.slice(1);
+let L=langs.es, data, live=false, due=0, wall=0, pending=0, phase='check';
+function text(id,v){$(id).textContent=v}
+function remove(){
+ live=false;$('scene').replaceChildren();$('scene').hidden=true;document.body.classList.remove('play');
+ for(const id of ['time','track','buy']) $(id).hidden=true;
+ $('screen').hidden=$('footer').hidden=false;text('label',L[0]);text('foot',L[9]);
+}
+function screen(kind){
+ remove();phase=kind;
+ if($('panel').open && kind!=='expired') $('panel').close();
+ const ready=kind==='ready', end=kind==='expired', error=kind==='error';
+ text('category',ready||end?L[data.kind==='web'?8:7]:'JARVIS');
+ text('title',ready?data.title:end?L[5]:error?L[10]:L[13]);
+ text('brief',ready?data.brief:end?L[6]:error?L[11]:L[14]);
+ text('duration',L[3]);$('meta').hidden=!ready;
+ text('ref',ready||end?data.reference:'');
+ $('primary').disabled=false;$('primary').hidden=!(ready||error||end);
+ text('primary',ready?L[2]:end?L[4]:L[12]);
+ $('primary').onclick=ready?()=>call('start'):end?interest:()=>call('status');
+}
+function interest(){
+ if(!data || !(live||phase==='expired'))return;
+ text('modalTitle',L[4]);text('guide',L[15]);text('hint',L[20]);text('close',L[19]);text('copy',L[17]);
+ $('draft').value=L[16].replace('%',()=>data.title).replace('@',()=>data.reference);
+ $('panel').showModal();
+}
+$('close').onclick=()=>$('panel').close();
+$('buy').onclick=interest;
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('draft').value);text('copy',L[18])}catch{$('draft').select();text('hint',L[21])}};
+function tick(){
+ if(!live)return;
+ const left=Math.min(due-performance.now(),wall-Date.now());
+ if(left<=0){pending++;screen('expired');return}
+ const secs=Math.ceil(left/1000);
+ text('time',String(Math.floor(secs/60)).padStart(2,'0')+':'+String(secs%60).padStart(2,'0'));
+ $('bar').style.transform='scaleX('+Math.min(1,left/600000)+')';
+}
+async function call(action){
+ if(!/^[a-f0-9]{64}$/.test(token))return screen('denied');
+ const seq=++pending, t=performance.now(),w=Date.now();
+ if(!live)$('primary').disabled=true;
+ const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),12500);
+ try{
+  const res=await fetch(endpoint,{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:controller.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({token,action})});
+  if(seq!==pending)return;
+  if(res.status===404||res.status===400)return screen('denied');
+  if(!res.ok)throw Error();
+  const r=await res.json();
+  if(seq!==pending)return;
+  if(!['es','fr','en'].includes(r.lang)||!['web','crm'].includes(r.kind)||!Number.isInteger(r.remainingMs)||r.remainingMs<0||r.remainingMs>600000)throw Error();
+  L=langs[r.lang];document.documentElement.lang=r.lang;data=r;
+  if(r.state==='ready')return screen('ready');
+  if(r.state==='expired'||!r.remainingMs)return screen('expired');
+  if(r.state!=='active')throw Error();
+  if(!live && action==='status')return call('view');
+  due=Math.min(live?due:Infinity,t+r.remainingMs);wall=Math.min(live?wall:Infinity,w+r.remainingMs);
+  if(!live){
+   if(!r.html || typeof r.html!=='string')throw Error();
+   const iframe=document.createElement('iframe');iframe.setAttribute('sandbox','allow-scripts');iframe.referrerPolicy='no-referrer';iframe.title=r.title;iframe.srcdoc=r.html;delete r.html;
+   $('scene').replaceChildren(iframe);
+   document.body.classList.add('play');$('screen').hidden=$('footer').hidden=true;
+   for(const id of ['scene','time','track','buy'])$(id).hidden=false;
+   text('label',L[1]);text('buy',L[4]);live=true;phase='active';
+  }
+  tick();
+ }catch{if(seq===pending)screen('error')}finally{clearTimeout(timeout)}
+}
+setInterval(tick,250);
+setInterval(()=>{if(live&&!document.hidden)call('status')},30000);
+function recheck(){tick();if(!document.hidden && (live||phase==='ready') && !$('primary').disabled) call('status');else if(live&&!document.hidden)call('status')}
+document.addEventListener('visibilitychange',recheck);
+window.addEventListener('focus',recheck);
+window.addEventListener('pageshow',e=>{if(e.persisted){remove();call('status')}});
+window.addEventListener('hashchange',()=>location.reload());
+window.addEventListener('pagehide',()=>{pending++;remove()});
+call('status');
+</script>
+</body>
+</html>
